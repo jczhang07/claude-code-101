@@ -1,0 +1,16 @@
+# Golden reference for the dense example (avgas.d), captured from the ORIGINAL
+# Fortran77 BQPD built by ../Makefile (gfortran -O2 -std=legacy).
+#
+# Problem: avgas, dense format, mode 0 (cold start).
+# Hessian: tridiagonal Toeplitz, diagonal = 4, offdiagonal = -1 (ng=0 path).
+# Driver input line: "avgas 6 1 0" then "4 -1".
+#
+# The C++ port (examples/qp_driver_d) must match these numbers within 1e-9.
+
+Objective = -4.4832193648529595
+k = 3
+ifail = 0
+pivots = 7
+x = 0.15679405965515791 0.84320594034484209 0.53140076351889920 0.46859923648110080 0.54392331249737802 0.12486890128791373 0.74640265134035322 0.0000000000000000
+active constraints = 8 9 16 17 10
+Lagrange multipliers = 2.2383479464697746 0.91232118135671447 0.13925829592650082 1.5969501195620255 0.60397701052984853
