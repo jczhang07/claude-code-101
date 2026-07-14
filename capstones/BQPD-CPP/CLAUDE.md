@@ -8,7 +8,7 @@ Note despite the fact that BQPD is written in fortran77, the solver uses object-
 ## Stack
 - Fortran compiler
 - C++ compiler
-- make (to build projects)
+- Cmake and make (to build projects)
 
 ## Commands
 

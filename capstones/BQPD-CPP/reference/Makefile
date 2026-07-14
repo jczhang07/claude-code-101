@@ -24,7 +24,7 @@ SPARSE_OBJS := $(addprefix $(BUILD)/,$(addsuffix .o,$(SPARSE_SRCS)))
 
 .PHONY: all golden golden-sparse clean
 
-all: $(BUILD)/xxx_dense $(BUILD)/xxx_sparse
+all: $(BUILD)/bqpd_dense $(BUILD)/bqpd_sparse
 
 # Strip the 2-line preamble and CR characters, then compile.
 $(BUILD)/%.f: $(SRC)/%.f
@@ -36,26 +36,26 @@ $(BUILD)/%.o: $(BUILD)/%.f
 
 # QPdriverd and QPdrivers both define `gdotx`/`program driver`, so build each
 # driver into its own executable (never link both driver objects together).
-$(BUILD)/xxx_dense: $(DENSE_OBJS)
+$(BUILD)/bqpd_dense: $(DENSE_OBJS)
 	$(FC) $(FFLAGS) $(DENSE_OBJS) -o $@
 
-$(BUILD)/xxx_sparse: $(SPARSE_OBJS)
+$(BUILD)/bqpd_sparse: $(SPARSE_OBJS)
 	$(FC) $(FFLAGS) $(SPARSE_OBJS) -o $@
 
 # Capture golden output. The driver reads "problem nout iprint mode" then,
 # because avgas.{d,s} has ng=0, the tridiagonal-Toeplitz Hessian params.
 # avgas has Hessian diagonal 4, offdiagonal -1 (per INSTALL_QP notes).
-golden: $(BUILD)/xxx_dense
+golden: $(BUILD)/bqpd_dense
 	@mkdir -p $(GOLDEN)
 	@cp $(SRC)/avgas.d $(BUILD)/avgas.d
-	@cd $(BUILD) && printf 'avgas 6 1 0\n4 -1\n' | ./xxx_dense > ../$(GOLDEN)/avgas.d.out 2>&1 || true
+	@cd $(BUILD) && printf 'avgas 6 1 0\n4 -1\n' | ./bqpd_dense > ../$(GOLDEN)/avgas.d.out 2>&1 || true
 	@echo "=== golden/avgas.d.out ==="
 	@cat $(GOLDEN)/avgas.d.out
 
-golden-sparse: $(BUILD)/xxx_sparse
+golden-sparse: $(BUILD)/bqpd_sparse
 	@mkdir -p $(GOLDEN)
 	@cp $(SRC)/avgas.s $(BUILD)/avgas.s
-	@cd $(BUILD) && printf 'avgas 6 1 0\n4 -1\n' | ./xxx_sparse > ../$(GOLDEN)/avgas.s.out 2>&1 || true
+	@cd $(BUILD) && printf 'avgas 6 1 0\n4 -1\n' | ./bqpd_sparse > ../$(GOLDEN)/avgas.s.out 2>&1 || true
 	@echo "=== golden/avgas.s.out ==="
 	@cat $(GOLDEN)/avgas.s.out
 

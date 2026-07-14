@@ -1,11 +1,14 @@
 # Build artifacts
 cpp/build/
+cpp/build-debug/
 reference/build/
 reference/golden/*.out
 
 # Stray in-tree Fortran build artifacts (reference/ builds into reference/build/)
 src/*.o
 src/xxx
+src/bqpd_dense
+src/bqpd_sparse
 
 # LaTeX intermediates + generated manual (regenerate with: pdflatex src/bqpd.tex)
 src/*.aux
