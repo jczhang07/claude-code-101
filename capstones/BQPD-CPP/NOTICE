@@ -1,0 +1,54 @@
+NOTICE
+======
+
+BQPD-CPP: a thread-safe C++ port of BQPD
+----------------------------------------
+
+This directory contains a C++ translation ("BQPD-CPP") of BQPD, a Fortran77
+solver for quadratic programming by Roger Fletcher.
+
+ORIGINAL WORK
+-------------
+BQPD (the Fortran77 source under `src/`) is:
+
+    Copyright, University of Dundee (R. Fletcher), June 1996.
+
+All rights to the original BQPD remain with the University of Dundee and the
+original author. The original source files are reproduced here unmodified
+under `src/` for reference.
+
+AI-ASSISTED TRANSLATION — READ THIS
+-----------------------------------
+The C++ code under `cpp/` is a DERIVATIVE WORK: a translation of the original
+Fortran77 produced with the assistance of an AI system (Anthropic's Claude,
+via Claude Code). Implications you must understand before using or
+redistributing this code:
+
+ 1. Derivative-work status. A line-for-line translation of copyrighted source
+    is a derivative work. It does NOT create a new, independent copyright that
+    frees you from the terms governing the original BQPD. Your right to use,
+    copy, modify, or redistribute BQPD-CPP is bounded by whatever license or
+    permission applies to the original BQPD from the University of Dundee /
+    R. Fletcher.
+
+ 2. Licensing is UNRESOLVED. At the time of writing, the distribution terms of
+    the original BQPD have not been confirmed for this port. Do NOT publish or
+    redistribute BQPD-CPP outside this project without first obtaining the
+    project owner's sign-off and confirming the original license permits it.
+
+ 3. AI-generation caveat. Code produced by AI systems may reproduce patterns
+    present in training data and may contain subtle errors. This translation
+    has been checked against the original solver's numerical output on the
+    bundled examples, but it carries no warranty of correctness or fitness for
+    any purpose. Verify independently before relying on it.
+
+ 4. Attribution. The original copyright line is preserved as a comment header
+    in each translated C++ file alongside a note that the file is an
+    AI-assisted translation.
+
+REFERENCES
+----------
+ * R. Fletcher. "Resolving degeneracy in quadratic programming."
+   Ann. Oper. Res. 46, 307-334 (1993).
+ * R. Fletcher. "Stable reduced Hessian updates for indefinite quadratic
+   programming." Math. Program. 87, 251-264 (2000).

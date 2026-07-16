@@ -1,0 +1,18 @@
+# Golden reference for the sparse example (avgas.s), captured from the ORIGINAL
+# Fortran77 BQPD built by ../Makefile (gfortran -O2 -std=legacy, sparse objects).
+#
+# Problem: avgas, sparse format, mode 0 (cold start).
+# Hessian: tridiagonal Toeplitz, diagonal = 4, offdiagonal = -1 (ng=0 path).
+# Driver input line: "avgas 6 1 0" then "4 -1".
+#
+# The C++ port (examples/qp_driver_s) must match these numbers within 1e-9.
+# (Note the objective differs from the dense golden only in the last digit,
+#  -4.4832193648529604 vs -4.4832193648529595, due to arithmetic ordering.)
+
+Objective = -4.4832193648529604
+k = 3
+ifail = 0
+pivots = 7
+x = 0.15679405965515791 0.84320594034484209 0.53140076351889920 0.46859923648110080 0.54392331249737802 0.12486890128791374 0.74640265134035322 0.0000000000000000
+active constraints = 8 9 16 17 10
+Lagrange multipliers = 2.2383479464697746 0.91232118135671458 0.13925829592650082 1.5969501195620255 0.60397701052984853
